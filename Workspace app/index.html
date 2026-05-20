@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Workspace by JSM</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <section id="authScreen" class="auth-screen">
+      <canvas id="landingCanvas" class="landing-canvas" aria-hidden="true"></canvas>
+
+      <header class="landing-nav">
+        <div class="brand auth-brand">
+          <div class="brand-mark">S</div>
+          <div>
+            <h1>Workspace</h1>
+            <p>by JSM</p>
+          </div>
+        </div>
+        <a class="landing-link" href="#landingFeatures">See features</a>
+      </header>
+
+      <main class="landing-main">
+        <section class="landing-hero">
+          <p class="landing-kicker">Student workspace with an editable AI Agent</p>
+          <h2>Turn school chaos into a plan you can actually follow.</h2>
+          <p class="landing-copy">Create workspaces with classmates, organize every class, and let your AI Agent help with notes, homework, studying, goals, and next steps.</p>
+
+          <form id="authForm" class="auth-card">
+            <div class="auth-card-header">
+              <h3>I want to build my workspace</h3>
+              <p>Use your email to create or open an account.</p>
+            </div>
+            <div id="authError" class="auth-error" role="alert" aria-live="polite"></div>
+            <label>
+              Student email
+              <input id="authEmail" autocomplete="email" required placeholder="student@email.com" />
+            </label>
+            <label>
+              Name
+              <input id="authName" autocomplete="name" placeholder="Your name" />
+            </label>
+            <div class="auth-grid">
+              <label>
+                Grade
+                <select id="authGrade">
+                  <option value="">Choose</option>
+                  <option>6th</option>
+                  <option>7th</option>
+                  <option>8th</option>
+                  <option>9th</option>
+                  <option>10th</option>
+                  <option>11th</option>
+                  <option>12th</option>
+                  <option>College</option>
+                </select>
+              </label>
+              <label>
+                School
+                <input id="authSchool" autocomplete="organization" placeholder="School name" />
+              </label>
+            </div>
+            <button class="primary-btn landing-cta" type="submit">I want to get organized</button>
+          </form>
+        </section>
+
+        <section id="landingFeatures" class="landing-features">
+          <article class="feature-row">
+            <div class="feature-visual">
+              <span>01</span>
+              <strong>AI</strong>
+            </div>
+            <div>
+              <p class="feature-label">Plan faster</p>
+              <h3>An AI Agent that can edit your workspace.</h3>
+              <p>Ask it to add homework, create a class, draft notes, rename itself, or tell you what to do next.</p>
+            </div>
+          </article>
+
+          <article class="feature-row flipped">
+            <div class="feature-visual lime">
+              <span>02</span>
+              <strong>CLASS</strong>
+            </div>
+            <div>
+              <p class="feature-label">Learn cleaner</p>
+              <h3>Classes, notes, homework, studying, and goals in one flow.</h3>
+              <p>Build sections for each class and keep notes beside the work they actually belong to.</p>
+            </div>
+          </article>
+
+          <article class="feature-row">
+            <div class="feature-visual violet">
+              <span>03</span>
+              <strong>TEAM</strong>
+            </div>
+            <div>
+              <p class="feature-label">Work together</p>
+              <h3>Shared workspaces for classmates and projects.</h3>
+              <p>Create a workspace, share the code, and collaborate on the same plan from one browser.</p>
+            </div>
+          </article>
+        </section>
+      </main>
+    </section>
+
+    <div id="appShell" class="app-shell hidden">
+      <aside class="sidebar" aria-label="Workspace navigation">
+        <div class="brand">
+          <div class="brand-mark">S</div>
+          <div>
+            <h1>Workspace</h1>
+            <p>by JSM</p>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Views">
+          <button class="nav-tab active" data-view="dashboard" type="button">Dashboard</button>
+          <button class="nav-tab" data-view="schedule" type="button">Schedule</button>
+          <button class="nav-tab" data-view="tasks" type="button">Homework</button>
+          <button class="nav-tab" data-view="classes" type="button">Classes</button>
+          <button class="nav-tab" data-view="study" type="button">Studying</button>
+          <button class="nav-tab" data-view="todos" type="button">To-Do</button>
+          <button class="nav-tab" data-view="goals" type="button">Goals</button>
+          <button class="nav-tab" data-view="habits" type="button">Habits</button>
+          <button class="nav-tab" data-view="notes" type="button">Notes</button>
+          <button class="nav-tab" data-view="calendar" type="button">Calendar</button>
+          <button class="nav-tab" data-view="workspaces" type="button">Workspaces</button>
+          <button class="nav-tab" data-view="integrations" type="button">Integrations</button>
+          <button class="nav-tab" data-view="profile" type="button">Profile</button>
+          <button class="nav-tab" data-view="feedback" type="button">Feedback</button>
+          <button class="nav-tab" data-view="ai" type="button">AI Agent</button>
+        </nav>
+
+        <section class="user-panel">
+          <h2 id="studentName">Student</h2>
+          <p id="studentEmail"></p>
+          <p id="currentWorkspaceLabel"></p>
+          <button id="signOutBtn" class="ghost-dark-btn" type="button">Sign out</button>
+        </section>
+
+        <section class="quick-plan">
+          <h2>Today</h2>
+          <p id="todayLabel"></p>
+          <button id="buildDayBtn" class="primary-btn" type="button">Build my plan</button>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <section class="topbar" aria-label="Workspace summary">
+          <div>
+            <p class="eyebrow">Student school planner</p>
+            <h2 id="viewTitle">Dashboard</h2>
+          </div>
+          <div class="stats-grid">
+            <article>
+              <span id="dueSoonCount">0</span>
+              <p>Due soon</p>
+            </article>
+            <article>
+              <span id="doneCount">0</span>
+              <p>Done</p>
+            </article>
+            <article>
+              <span id="focusMinutes">0</span>
+              <p>Focus min</p>
+            </article>
+            <article>
+              <span id="calendarCount">0</span>
+              <p>Calendar</p>
+            </article>
+            <article>
+              <span id="todoCount">0</span>
+              <p>To-do</p>
+            </article>
+            <article>
+              <span id="habitCount">0</span>
+              <p>Habits</p>
+            </article>
+            <article>
+              <span id="studyMinutes">0</span>
+              <p>Study min</p>
+            </article>
+            <article>
+              <span id="feedbackCount">0</span>
+              <p>Feedback</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="dashboard" class="view active-view">
+          <section class="home-hero">
+            <div class="home-copy">
+              <div class="home-kicker">Workspace by JSM</div>
+              <h3 id="homeGreeting">Level up your school day</h3>
+              <p id="homeSummary">Your homework, studying, habits, goals, and workspace crew in one place.</p>
+              <div class="home-actions">
+                <button id="homeBuildPlanBtn" class="primary-btn" type="button">Build today</button>
+                <button id="homeOpenStudyBtn" class="ghost-btn" type="button">Start studying</button>
+              </div>
+            </div>
+
+            <section class="home-agent" aria-label="AI Agent">
+              <div class="agent-top">
+                <div class="agent-avatar">AI</div>
+                <div>
+                  <h3 id="homeAgentName">AI Agent</h3>
+                  <p>Online for this workspace</p>
+                </div>
+              </div>
+              <form id="homeAgentForm" class="agent-form">
+                <input id="homeAgentInput" placeholder="Ask what to do next..." />
+                <button class="primary-btn" type="submit">Ask</button>
+              </form>
+              <div id="homeAgentOutput" class="agent-output"></div>
+            </section>
+          </section>
+
+          <div class="dashboard-grid">
+            <section class="panel">
+              <div class="panel-header">
+                <h3>What To Do Next</h3>
+                <button id="sortTasksBtn" class="ghost-btn" type="button">Auto-sort</button>
+              </div>
+              <div id="priorityList" class="task-list empty-state"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h3>Daily Plan</h3>
+                <button id="clearPlanBtn" class="ghost-btn" type="button">Clear</button>
+              </div>
+              <ol id="dailyPlan" class="plan-list empty-state"></ol>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h3>Today Schedule</h3>
+              </div>
+              <div id="todayScheduleList" class="simple-list empty-state"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h3>Goals & Habits</h3>
+              </div>
+              <div id="dashboardWellnessList" class="simple-list empty-state"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h3>Study Plan</h3>
+              </div>
+              <div id="dashboardStudyList" class="simple-list empty-state"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h3>Recent Feedback</h3>
+              </div>
+              <div id="dashboardFeedbackList" class="simple-list empty-state"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="schedule" class="view">
+          <form id="scheduleForm" class="entry-form schedule-form">
+            <label>
+              Class or block
+              <input id="scheduleTitle" required placeholder="Algebra, advisory, lunch..." />
+            </label>
+            <label>
+              Day
+              <select id="scheduleDay">
+                <option>Monday</option>
+                <option>Tuesday</option>
+                <option>Wednesday</option>
+                <option>Thursday</option>
+                <option>Friday</option>
+                <option>Saturday</option>
+                <option>Sunday</option>
+              </select>
+            </label>
+            <label>
+              Time
+              <input id="scheduleTime" type="time" required />
+            </label>
+            <label>
+              Room
+              <input id="scheduleRoom" placeholder="Room 204" />
+            </label>
+            <button class="primary-btn" type="submit">Add block</button>
+          </form>
+          <div id="scheduleList" class="simple-list"></div>
+        </section>
+
+        <section id="tasks" class="view">
+          <form id="taskForm" class="entry-form">
+            <label>
+              Assignment
+              <input id="taskTitle" name="title" autocomplete="off" required placeholder="Math worksheet, essay draft..." />
+            </label>
+            <label>
+              Type
+              <select id="taskType" name="type">
+                <option value="Homework" selected>Homework</option>
+                <option value="Test">Test</option>
+                <option value="Project">Project</option>
+                <option value="Study">Study</option>
+                <option value="Reminder">Reminder</option>
+              </select>
+            </label>
+            <label>
+              Class
+              <input id="taskClass" name="className" autocomplete="off" placeholder="Algebra, English..." />
+            </label>
+            <label>
+              Due date
+              <input id="taskDue" name="due" type="date" required />
+            </label>
+            <label>
+              Effort
+              <select id="taskEffort" name="effort">
+                <option value="15">Quick - 15 min</option>
+                <option value="30" selected>Normal - 30 min</option>
+                <option value="60">Big - 1 hour</option>
+                <option value="120">Project - 2 hours</option>
+              </select>
+            </label>
+            <button class="primary-btn" type="submit">Add assignment</button>
+          </form>
+          <div id="allTasks" class="task-list"></div>
+        </section>
+
+        <section id="classes" class="view">
+          <div class="calendar-grid">
+            <section class="panel">
+              <h3>Add Class</h3>
+              <form id="classForm" class="stack-form">
+                <label>
+                  Class name
+                  <input id="classNameInput" required placeholder="Biology, Algebra, English..." />
+                </label>
+                <label>
+                  Teacher
+                  <input id="classTeacherInput" placeholder="Teacher name" />
+                </label>
+                <label>
+                  Room / block
+                  <input id="classRoomInput" placeholder="Room 204, Period 3..." />
+                </label>
+                <button class="primary-btn" type="submit">Add class</button>
+              </form>
+            </section>
+
+            <section class="panel">
+              <h3>Class Notes</h3>
+              <form id="classNoteForm" class="stack-form">
+                <label>
+                  Class
+                  <select id="classNoteSelect"></select>
+                </label>
+                <label>
+                  Note title
+                  <input id="classNoteTitle" required placeholder="Photosynthesis, essay outline..." />
+                </label>
+                <label>
+                  Notes
+                  <textarea id="classNoteBody" required placeholder="Type notes here or let the AI Agent draft a starter..."></textarea>
+                </label>
+                <div class="split-actions">
+                  <button class="primary-btn" type="submit">Save class note</button>
+                  <button id="classNoteAgentBtn" class="ghost-btn" type="button">AI draft notes</button>
+                </div>
+              </form>
+            </section>
+          </div>
+          <div class="calendar-grid workspace-tools">
+            <section class="panel">
+              <h3>Your Classes</h3>
+              <div id="classList" class="simple-list"></div>
+            </section>
+            <section class="panel">
+              <h3>Saved Class Notes</h3>
+              <div id="classNotesList" class="simple-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="study" class="view">
+          <form id="studyForm" class="entry-form study-form">
+            <label>
+              Subject
+              <input id="studySubject" required placeholder="Biology, Algebra, Spanish..." />
+            </label>
+            <label>
+              Topic
+              <input id="studyTopic" required placeholder="Cell parts, quadratic formula..." />
+            </label>
+            <label>
+              Method
+              <select id="studyMethod">
+                <option selected>Flashcards</option>
+                <option>Practice problems</option>
+                <option>Review notes</option>
+                <option>Teach it back</option>
+                <option>Quiz prep</option>
+              </select>
+            </label>
+            <label>
+              Minutes
+              <select id="studyMinutesInput">
+                <option value="15">15 min</option>
+                <option value="25" selected>25 min</option>
+                <option value="45">45 min</option>
+                <option value="60">60 min</option>
+              </select>
+            </label>
+            <button class="primary-btn" type="submit">Add study session</button>
+          </form>
+          <div id="studyList" class="simple-list"></div>
+        </section>
+
+        <section id="todos" class="view">
+          <form id="todoForm" class="entry-form todo-form">
+            <label>
+              To-do
+              <input id="todoTitle" required placeholder="Email teacher, print notes, pack gym clothes..." />
+            </label>
+            <label>
+              Priority
+              <select id="todoPriority">
+                <option>Low</option>
+                <option selected>Normal</option>
+                <option>High</option>
+              </select>
+            </label>
+            <button class="primary-btn" type="submit">Add to-do</button>
+          </form>
+          <div id="todoList" class="simple-list"></div>
+        </section>
+
+        <section id="goals" class="view">
+          <form id="goalForm" class="entry-form goal-form">
+            <label>
+              Goal
+              <input id="goalTitle" required placeholder="Raise biology grade, finish missing work..." />
+            </label>
+            <label>
+              Target date
+              <input id="goalDate" type="date" required />
+            </label>
+            <button class="primary-btn" type="submit">Add goal</button>
+          </form>
+          <div id="goalList" class="simple-list"></div>
+        </section>
+
+        <section id="habits" class="view">
+          <form id="habitForm" class="entry-form habit-form">
+            <label>
+              Habit
+              <input id="habitTitle" required placeholder="Read 15 minutes, check planner, study vocab..." />
+            </label>
+            <label>
+              Frequency
+              <select id="habitFrequency">
+                <option selected>Daily</option>
+                <option>School days</option>
+                <option>Weekly</option>
+              </select>
+            </label>
+            <button class="primary-btn" type="submit">Add habit</button>
+          </form>
+          <div id="habitList" class="simple-list"></div>
+        </section>
+
+        <section id="notes" class="view">
+          <form id="noteForm" class="entry-form notes-form">
+            <label>
+              Note title
+              <input id="noteTitle" autocomplete="off" required placeholder="Biology chapter 4..." />
+            </label>
+            <label class="wide-field">
+              Notes
+              <textarea id="noteBody" required placeholder="Paste class notes, homework details, reminders..."></textarea>
+            </label>
+            <button class="primary-btn" type="submit">Save note</button>
+          </form>
+          <div id="notesList" class="notes-list"></div>
+        </section>
+
+        <section id="calendar" class="view">
+          <div class="calendar-grid">
+            <section class="panel">
+              <div class="panel-header">
+                <h3>Google Calendar</h3>
+                <span id="calendarStatus" class="status-pill">Not connected</span>
+              </div>
+              <form id="calendarConnectForm" class="stack-form">
+                <label>
+                  Google email
+                  <input id="googleEmail" placeholder="student@gmail.com" />
+                </label>
+                <button class="primary-btn" type="submit">Connect calendar</button>
+              </form>
+              <button id="syncAssignmentsBtn" class="ghost-btn full-btn" type="button">Sync assignments to calendar</button>
+              <button id="exportCalendarBtn" class="ghost-btn full-btn" type="button">Download Google Calendar file</button>
+            </section>
+
+            <section class="panel">
+              <h3>Add School Event</h3>
+              <form id="eventForm" class="stack-form">
+                <label>
+                  Event
+                  <input id="eventTitle" required placeholder="Study group, club meeting..." />
+                </label>
+                <label>
+                  Date
+                  <input id="eventDate" type="date" required />
+                </label>
+                <button class="primary-btn" type="submit">Add event</button>
+              </form>
+            </section>
+          </div>
+          <div id="calendarList" class="calendar-list"></div>
+        </section>
+
+        <section id="profile" class="view">
+          <form id="profileForm" class="profile-grid">
+            <section class="panel">
+              <h3>Student Profile</h3>
+              <label>
+                Name
+                <input id="profileName" />
+              </label>
+              <label>
+                Grade
+                <select id="profileGrade">
+                  <option value="">Choose</option>
+                  <option>6th</option>
+                  <option>7th</option>
+                  <option>8th</option>
+                  <option>9th</option>
+                  <option>10th</option>
+                  <option>11th</option>
+                  <option>12th</option>
+                  <option>College</option>
+                </select>
+              </label>
+              <label>
+                School
+                <input id="profileSchool" />
+              </label>
+            </section>
+            <section class="panel">
+              <h3>AI Personalization</h3>
+              <label>
+                Agent name
+                <input id="agentNameInput" placeholder="AI Agent" />
+              </label>
+              <label>
+                Learning style
+                <select id="learningStyle">
+                  <option value="step-by-step">Step-by-step</option>
+                  <option value="visual">Visual</option>
+                  <option value="quick">Quick and direct</option>
+                  <option value="encouraging">Encouraging</option>
+                </select>
+              </label>
+              <label>
+                Main goal
+                <textarea id="studentGoal" placeholder="Example: stay organized, avoid missing assignments, study better for tests..."></textarea>
+              </label>
+              <button class="primary-btn" type="submit">Save profile</button>
+            </section>
+          </form>
+        </section>
+
+        <section id="workspaces" class="view">
+          <div class="calendar-grid">
+            <section class="panel">
+              <div class="panel-header">
+                <h3>Current Workspace</h3>
+                <span id="workspaceCode" class="status-pill connected"></span>
+              </div>
+              <div id="workspaceMembers" class="simple-list"></div>
+            </section>
+
+            <section class="panel">
+              <h3>Create Workspace</h3>
+              <form id="createWorkspaceForm" class="stack-form">
+                <label>
+                  Workspace name
+                  <input id="newWorkspaceName" required placeholder="Biology group, period 3, project team..." />
+                </label>
+                <button class="primary-btn" type="submit">Create workspace</button>
+              </form>
+            </section>
+          </div>
+
+          <div class="calendar-grid workspace-tools">
+            <section class="panel">
+              <h3>Join Workspace</h3>
+              <form id="joinWorkspaceForm" class="stack-form">
+                <label>
+                  Workspace code
+                  <input id="joinWorkspaceCode" required placeholder="ABC123" />
+                </label>
+                <button class="primary-btn" type="submit">Join by code</button>
+              </form>
+            </section>
+            <section class="panel">
+              <h3>Your Workspaces</h3>
+              <div id="workspaceList" class="simple-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="integrations" class="view">
+          <div class="calendar-grid">
+            <section class="panel">
+              <div class="panel-header">
+                <h3>Blackbaud Beta</h3>
+                <span id="blackbaudStatus" class="status-pill">Off</span>
+              </div>
+              <form id="blackbaudForm" class="stack-form">
+                <label class="toggle-row">
+                  <input id="blackbaudEnabled" type="checkbox" />
+                  Enable Blackbaud beta
+                </label>
+                <label>
+                  School Blackbaud URL
+                  <input id="blackbaudUrl" placeholder="https://school.myschoolapp.com" />
+                </label>
+                <label>
+                  Account email
+                  <input id="blackbaudEmail" placeholder="student@school.org" />
+                </label>
+                <button class="primary-btn" type="submit">Save Blackbaud beta</button>
+              </form>
+            </section>
+
+            <section class="panel">
+              <h3>Beta Assignment Import</h3>
+              <form id="blackbaudImportForm" class="stack-form">
+                <label>
+                  Paste assignments
+                  <textarea id="blackbaudImportText" placeholder="One per line: Assignment | Class | 2026-05-20 | Homework | 30"></textarea>
+                </label>
+                <button class="primary-btn" type="submit">Import to homework</button>
+              </form>
+            </section>
+          </div>
+          <div id="blackbaudImportLog" class="simple-list workspace-tools"></div>
+        </section>
+
+        <section id="feedback" class="view">
+          <form id="feedbackForm" class="entry-form feedback-form">
+            <label>
+              Feedback type
+              <select id="feedbackType">
+                <option selected>Idea</option>
+                <option>Problem</option>
+                <option>Confusing</option>
+                <option>Like</option>
+              </select>
+            </label>
+            <label>
+              Feedback
+              <textarea id="feedbackMessage" required placeholder="What should Workspace by JSM add, fix, or make easier?"></textarea>
+            </label>
+            <label>
+              Mood
+              <select id="feedbackMood">
+                <option selected>Helpful</option>
+                <option>Frustrated</option>
+                <option>Excited</option>
+                <option>Neutral</option>
+              </select>
+            </label>
+            <button class="primary-btn" type="submit">Save feedback</button>
+          </form>
+          <div id="feedbackList" class="simple-list"></div>
+        </section>
+
+        <section id="ai" class="view">
+          <div class="coach-layout">
+            <section class="panel">
+              <h3>Ask the AI Agent</h3>
+              <textarea id="coachInput" class="coach-input" placeholder="Example: I have a science test Friday and a history essay due tomorrow. Help me organize."></textarea>
+              <div class="coach-actions">
+                <button id="coachPlanBtn" class="primary-btn" type="button">Make a plan</button>
+                <button id="coachBreakdownBtn" class="ghost-btn" type="button">Break it down</button>
+              </div>
+            </section>
+            <section class="panel coach-output-panel">
+              <h3>Agent Output</h3>
+              <div id="coachOutput" class="coach-output"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="taskTemplate">
+      <article class="task-card">
+        <label class="check-wrap">
+          <input class="task-check" type="checkbox" />
+          <span></span>
+        </label>
+        <div class="task-main">
+          <h4></h4>
+          <p></p>
+        </div>
+        <div class="task-meta"></div>
+        <button class="icon-btn delete-task" type="button" aria-label="Delete assignment">×</button>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
